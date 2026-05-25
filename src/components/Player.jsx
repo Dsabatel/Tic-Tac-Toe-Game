@@ -4,8 +4,12 @@ export default function Player({ name, symbol }) {
     const [ isEditing, setIsEditing ] = useState(false);
 
     function handleEditClick() {
+        // we shouldn't update the state directly, 
+        // because React is scheduling the calls, state updates aren't immediate.
         // isEditing ? false : true is the same as !isEditing.
-        setIsEditing(!isEditing);
+        // !isEditing => this shedules a state update to true
+        // editing => !editing, this way we are sure that we are using the latest value of editing, even if there are multiple state updates scheduled.
+        setIsEditing(editing => !editing);
     }
 
     let playerName = <span classaName='player-name'>{name}</span>;
