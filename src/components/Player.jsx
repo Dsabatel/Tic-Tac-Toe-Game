@@ -4,13 +4,16 @@ export default function Player({ name, symbol }) {
     const [ isEditing, setIsEditing ] = useState(false);
 
     function handleEditClick() {
-        setIsEditing(true);
+        // isEditing ? false : true is the same as !isEditing.
+        setIsEditing(!isEditing);
     }
 
     let playerName = <span classaName='player-name'>{name}</span>;
+    let btnCaption = 'Edit';
 
     if (isEditing) {
-        playerName = <input type="text" defaultValue={name} required/>;
+        playerName = <input type="text" value={name} required/>;
+        btnCaption = 'Save';
     }
     
     return (
@@ -19,7 +22,8 @@ export default function Player({ name, symbol }) {
                 {playerName}
                 <span className='player-symbol'>{symbol}</span>
             </span>
-            <button onClick={handleEditClick}>Edit</button>
+            {/*We could also use isediting ? 'Save' : 'Edit'*/}
+            <button onClick={handleEditClick}>{btnCaption}</button>
         </li>
     );
 }
