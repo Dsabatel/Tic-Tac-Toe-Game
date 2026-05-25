@@ -1,7 +1,8 @@
 import { useState } from 'react';
 
-export default function Player({ name, symbol }) {
-    const [ isEditing, setIsEditing ] = useState(false);
+export default function Player({ initialName, symbol }) {
+    const [playerName, setPlayerName] = useState(initialName);
+    const [isEditing, setIsEditing] = useState(false);
 
     function handleEditClick() {
         // we shouldn't update the state directly, 
@@ -12,18 +13,22 @@ export default function Player({ name, symbol }) {
         setIsEditing(editing => !editing);
     }
 
-    let playerName = <span classaName='player-name'>{name}</span>;
+    function handleChange(event) {
+        setPlayerName(event.target.value);
+    }
+
+    let editablePlayerName = <span className='player-name'>{playerName}</span>;
     let btnCaption = 'Edit';
 
     if (isEditing) {
-        playerName = <input type="text" value={name} required/>;
+        editablePlayerName = <input type="text" value={playerName} required onChange={handleChange} />;
         btnCaption = 'Save';
     }
-    
+
     return (
         <li>
             <span className='player'>
-                {playerName}
+                {editablePlayerName}
                 <span className='player-symbol'>{symbol}</span>
             </span>
             {/*We could also use isediting ? 'Save' : 'Edit'*/}
