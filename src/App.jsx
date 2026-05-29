@@ -3,12 +3,13 @@ import { useState } from 'react';
 import Player from './components/Player.jsx';
 import GameBoard from './components/GameBoard.jsx';
 import Log from './components/Log.jsx';
+import GameOver from './components/GameOver.jsx';
 import { WINNING_COMBINATIONS } from './winning-combinations.js';
 
 const initialGameBoard = [
-    [null, null, null],
-    [null, null, null],
-    [null, null, null],
+  [null, null, null],
+  [null, null, null],
+  [null, null, null],
 ];
 
 function deriveActivePlayer(gameTurns) {
@@ -21,6 +22,7 @@ function deriveActivePlayer(gameTurns) {
 }
 
 function App() {
+
   const [gameTurns, setGameTurns] = useState([]);
   //const [activePlayer, setActivePlayer] = useState('X');
 
@@ -30,14 +32,14 @@ function App() {
 
   let winner;
 
-    // If turns is an empty array,
-    // this loop won't execute. 
-    for (const turn of gameTurns) {// This is called derived state, we are deriving the game board from the turns, we don't need to store the game board in the state, we can derive it from the turns.
-        const { square, player } = turn;
-        const { rowIndex, colIndex  } = square;
+  // If turns is an empty array,
+  // this loop won't execute. 
+  for (const turn of gameTurns) {// This is called derived state, we are deriving the game board from the turns, we don't need to store the game board in the state, we can derive it from the turns.
+    const { square, player } = turn;
+    const { rowIndex, colIndex } = square;
 
-        gameBoard[rowIndex][colIndex] = player;
-    }
+    gameBoard[rowIndex][colIndex] = player;
+  }
 
   for (const combination of WINNING_COMBINATIONS) {
     const firstSquareSymbol = gameBoard[combination[0].row][combination[0].column];
@@ -47,6 +49,8 @@ function App() {
       winner = firstSquareSymbol;
     }
   }
+
+  const hasDraw = gameTurns.length === 9 && !winner;
 
   function handleSelectSquare(rowIndex, colIndex) {
     //setActivePlayer(curActivePlayer => curActivePlayer === 'X' ? 'O' : 'X');
@@ -68,7 +72,7 @@ function App() {
           <Player initialName="Player 1" symbol="X" isActive={activePlayer === 'X'} />
           <Player initialName="Player 2" symbol="O" isActive={activePlayer === 'O'} />
         </ol>
-        {winner && <p>You won, {winner}!</p>}
+        {(winner || hasDraw) && <GameOver winner={winner} />}
         {/*activePlayerSymbol={activePlayer}*/}
         <GameBoard onSelectSquare={handleSelectSquare} board={gameBoard} />
       </div>
