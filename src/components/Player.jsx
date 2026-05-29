@@ -11,6 +11,7 @@ export default function Player({ initialName, symbol, isActive, onChangeName }) 
         // !isEditing => this shedules a state update to true
         // editing => !editing, this way we are sure that we are using the latest value of editing, even if there are multiple state updates scheduled.
         setIsEditing(editing => !editing);
+        
         if (isEditing) {
             onChangeName(symbol, playerName);
         }
