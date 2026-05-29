@@ -35,7 +35,7 @@ function App() {
         {/*activePlayerSymbol={activePlayer}*/}
         <GameBoard onSelectSquare={handleSelectSquare} turns={gameTurns} />
       </div>
-      <Log />
+      <Log turns={gameTurns} />
     </main>
   )
 }
