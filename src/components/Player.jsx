@@ -5,13 +5,18 @@ export default function Player({ initialName, symbol, isActive, onChangeName }) 
     const [isEditing, setIsEditing] = useState(false);
 
     function handleEditClick() {
+        if (isEditing && !playerName.trim()) {
+            alert('El nombre del jugador no puede estar vacío.');
+            return;
+        }
+
         // we shouldn't update the state directly, 
         // because React is scheduling the calls, state updates aren't immediate.
         // isEditing ? false : true is the same as !isEditing.
         // !isEditing => this shedules a state update to true
         // editing => !editing, this way we are sure that we are using the latest value of editing, even if there are multiple state updates scheduled.
         setIsEditing(editing => !editing);
-        
+
         if (isEditing) {
             onChangeName(symbol, playerName);
         }
@@ -25,7 +30,7 @@ export default function Player({ initialName, symbol, isActive, onChangeName }) 
     let btnCaption = 'Edit';
 
     if (isEditing) {
-        editablePlayerName = <input type="text" value={playerName} required onChange={handleChange} />;
+        editablePlayerName = <input type="text" value={playerName} onChange={handleChange} />;
         btnCaption = 'Save';
     }
 
